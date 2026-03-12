@@ -1,0 +1,33 @@
+<div
+  [class]="
+    className +
+    'w-[60px] h-[60px] md:w-[72px] md:h-[72px] lg:w-[154px] lg:h-[154px] z-40 animate-fade-in cursor-pointer'
+  "
+  style="animation-delay: 0.2s; animation-fill-mode: both"
+  (click)="onClick()"
+>
+  <div class="w-full h-full animate-[spin_20s_linear_infinite]">
+    <img src="assets/badge.png" alt="Badge" class="w-full h-full" />
+
+    <svg viewBox="0 0 200 200" class="w-full h-full absolute inset-0">
+      <defs>
+        <path id="circlePath" d="M 100, 30 a 70,70 0 1,1 0,140 a 70,70 0 1,1 0,-140" />
+      </defs>
+      <ng-container *ngFor="let i of [].constructor(repetitions); let index = index">
+        <text class="text-[16px] font-bold uppercase" fill="black">
+          <textPath href="#circlePath" [attr.startOffset]="index * offsetIncrement + '%'">
+            {{ text }}
+          </textPath>
+        </text>
+      </ng-container>
+    </svg>
+  </div>
+
+  <!-- Center icon -->
+  <div
+    *ngIf="showIcon && iconSrc"
+    class="absolute inset-0 flex items-center justify-center pointer-events-none"
+  >
+    <img [src]="iconSrc" class="w-6 h-6 md:w-7 md:h-7 lg:w-12 lg:h-12" />
+  </div>
+</div>

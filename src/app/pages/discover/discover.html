@@ -2,4 +2,10 @@
   <div class="animate-fade-in" style="animation-delay: 0.1s; animation-fill-mode: both">
     <app-navbar></app-navbar>
   </div>
+  <app-rotating-badge
+    text="browse"
+    [showIcon]="true"
+    iconSrc="/assets/arrow-down.png"
+    (badgeClick)="scrollToEvents()"
+  ></app-rotating-badge>
 </div>
