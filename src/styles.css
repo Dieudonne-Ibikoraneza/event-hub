@@ -1,5 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+@config "../tailwind.config.ts";
 
+@import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @layer base {
@@ -98,6 +99,6 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Host Grotesk', ui-sans-serif, system-ui, sans-serif;
   }
 }
